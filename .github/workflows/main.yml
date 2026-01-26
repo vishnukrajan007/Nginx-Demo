@@ -12,23 +12,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
       - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5.1.1
         with:
-          role-to-assume: arn:aws:iam::286119371104:role/githuboidc
+          role-to-assume: ${{ secrets.AWS_IAM_ROLE }}
           aws-region: ap-south-1
 
       - name: Check caller identity
         run: aws sts get-caller-identity
 
-      - name: List S3 buckets (S3FullAccess test)
+      - name: List S3 buckets
         run: aws s3 ls
-
-      - name: Configure AWS Credentials using OIDC (Secrets)
-        uses: aws-actions/configure-aws-credentials@v5.1.1
-        with:
-          aws-region: ap-south-1
-          role-to-assume: ${{ secrets.AWS_IAM_ROLE }}
-
-      - name: Test AWS Credentials
-        run: aws sts get-caller-identity
