@@ -18,7 +18,7 @@ jobs:
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::286119371104:role/githubactionrole
+          role-to-assume: arn:aws:iam::286119371104:role/oidc-aws
           aws-region: ap-south-1
 
       - name: Verify AWS identity
@@ -26,4 +26,3 @@ jobs:
 
       - name: List S3 buckets
         run: aws s3 ls
-
